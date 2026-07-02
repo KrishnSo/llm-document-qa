@@ -1,0 +1,18 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      RAG_DOCUMENTS_DIR: ${RAG_DOCUMENTS_DIR:-/app/data/documents}
+      RAG_VECTOR_STORE_DIR: ${RAG_VECTOR_STORE_DIR:-/app/data/vector_store}
+      RAG_MODEL_NAME: ${RAG_MODEL_NAME:-sentence-transformers/all-MiniLM-L6-v2}
+      RAG_MODEL_CACHE_DIR: ${RAG_MODEL_CACHE_DIR:-/app/models}
+      RAG_ALLOW_MODEL_DOWNLOAD: ${RAG_ALLOW_MODEL_DOWNLOAD:-false}
+      RAG_CHUNK_SIZE: ${RAG_CHUNK_SIZE:-900}
+      RAG_CHUNK_OVERLAP: ${RAG_CHUNK_OVERLAP:-150}
+      RAG_DEFAULT_TOP_K: ${RAG_DEFAULT_TOP_K:-5}
+      RAG_MIN_SIMILARITY_SCORE: ${RAG_MIN_SIMILARITY_SCORE:-0.2}
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
